@@ -8,10 +8,11 @@ function Display() {
   const [data, setData] = useState([]);
   const [editId, setEditId] = useState(null);
 
+  const BASE_URL = "https://todos-cg85.onrender.com";
 
   const fetchTodos = async () => {
     try {
-      const res = await axios.get("http://localhost:5500/api/todo/todoShow");
+      const res = await axios.get(`${BASE_URL}/api/todo/todoShow`);
       setData(res.data);
     } catch (err) {
       console.log(err);
@@ -22,13 +23,12 @@ function Display() {
     fetchTodos();
   }, []);
 
-
   async function handleSubmit(e) {
     e.preventDefault();
 
     if (editId) {
       await axios.put(
-        `http://localhost:5500/api/todo/todoUpdate/${editId}`,
+        `${BASE_URL}/api/todo/todoUpdate/${editId}`,
         { text: formData }
       );
 
@@ -38,7 +38,7 @@ function Display() {
       return;
     }
 
-    await axios.post("http://localhost:5500/api/todo/todoCreate", {
+    await axios.post(`${BASE_URL}/api/todo/todoCreate`, {
       text: formData,
     });
 
@@ -46,18 +46,15 @@ function Display() {
     fetchTodos();
   }
 
-
   async function handleDelete(id) {
-    await axios.delete(`http://localhost:5500/api/todo/todoDelete/${id}`);
+    await axios.delete(`${BASE_URL}/api/todo/todoDelete/${id}`);
     fetchTodos();
   }
-
 
   async function handleRemoveAll() {
-    await axios.delete("http://localhost:5500/api/todo/deleteall");
+    await axios.delete(`${BASE_URL}/api/todo/deleteall`);
     fetchTodos();
   }
-
 
   function startUpdate(id, text) {
     setEditId(id);
@@ -94,13 +91,17 @@ function Display() {
                     <p className="todo-item">{item.text}</p>
 
                     <div className="todo-button">
-                      <button className="update-btn"
-                        onClick={() => startUpdate(item._id, item.text)} >
+                      <button
+                        className="update-btn"
+                        onClick={() => startUpdate(item._id, item.text)}
+                      >
                         Edit
                       </button>
 
-                      <button className="delete-btn"
-                        onClick={() => handleDelete(item._id)}>
+                      <button
+                        className="delete-btn"
+                        onClick={() => handleDelete(item._id)}
+                      >
                         Delete
                       </button>
                     </div>
@@ -108,8 +109,7 @@ function Display() {
                 </div>
               ))}
               <div className="removeall-btn">
-                <button
-                  onClick={handleRemoveAll}>
+                <button onClick={handleRemoveAll}>
                   Remove All Items
                 </button>
               </div>
