@@ -8,11 +8,11 @@ function Display() {
   const [data, setData] = useState([]);
   const [editId, setEditId] = useState(null);
 
-  const BASE_URL = "https://todos-cg85.onrender.com";
-
   const fetchTodos = async () => {
     try {
-      const res = await axios.get(`${BASE_URL}/api/todo/todoShow`);
+      const res = await axios.get(
+        "http://localhost:5500/api/todo/todoShow"
+      );
       setData(res.data);
     } catch (err) {
       console.log(err);
@@ -28,7 +28,7 @@ function Display() {
 
     if (editId) {
       await axios.put(
-        `${BASE_URL}/api/todo/todoUpdate/${editId}`,
+        `http://localhost:5500/api/todo/todoUpdate/${editId}`,
         { text: formData }
       );
 
@@ -38,21 +38,26 @@ function Display() {
       return;
     }
 
-    await axios.post(`${BASE_URL}/api/todo/todoCreate`, {
-      text: formData,
-    });
+    await axios.post(
+      "http://localhost:5500/api/todo/todoCreate",
+      { text: formData }
+    );
 
     setFormData("");
     fetchTodos();
   }
 
   async function handleDelete(id) {
-    await axios.delete(`${BASE_URL}/api/todo/todoDelete/${id}`);
+    await axios.delete(
+      `http://localhost:5500/api/todo/todoDelete/${id}`
+    );
     fetchTodos();
   }
 
   async function handleRemoveAll() {
-    await axios.delete(`${BASE_URL}/api/todo/deleteall`);
+    await axios.delete(
+      "http://localhost:5500/api/todo/deleteall"
+    );
     fetchTodos();
   }
 
