@@ -11,7 +11,7 @@ function Display() {
   const fetchTodos = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:5500/api/todo/todoShow"
+        "https://todo-backend-5g8n.onrender.com/api/todo/todoShow"
       );
       setData(res.data);
     } catch (err) {
@@ -28,7 +28,7 @@ function Display() {
 
     if (editId) {
       await axios.put(
-        `http://localhost:5500/api/todo/todoUpdate/${editId}`,
+        `https://todo-backend-5g8n.onrender.com/api/todo/todoUpdate/${editId}`,
         { text: formData }
       );
 
@@ -39,7 +39,7 @@ function Display() {
     }
 
     await axios.post(
-      "http://localhost:5500/api/todo/todoCreate",
+      "https://todo-backend-5g8n.onrender.com/api/todo/todoCreate",
       { text: formData }
     );
 
@@ -49,14 +49,14 @@ function Display() {
 
   async function handleDelete(id) {
     await axios.delete(
-      `http://localhost:5500/api/todo/todoDelete/${id}`
+      `https://todo-backend-5g8n.onrender.com/api/todo/todoDelete/${id}`
     );
     fetchTodos();
   }
 
   async function handleRemoveAll() {
     await axios.delete(
-      "http://localhost:5500/api/todo/deleteall"
+      "https://todo-backend-5g8n.onrender.com/api/todo/deleteall"
     );
     fetchTodos();
   }
